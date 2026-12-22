@@ -23,7 +23,7 @@ if not ADMIN_PASSWORD or not SECRET_KEY:
     )
 
 app = Flask(__name__)
-limiter = Limiter(get_remote_address, app=app, default_limits=["200 per day", "50 per hour"], storage_uri="memory://")
+limiter = Limiter(get_remote_address, app=app, default_limits=[], storage_uri="memory://")
 app.config.update(SECRET_KEY=SECRET_KEY, SESSION_COOKIE_HTTPONLY=True,
                   SESSION_COOKIE_SAMESITE="Lax", SESSION_COOKIE_SECURE=bool(os.environ.get("RENDER")))
 
