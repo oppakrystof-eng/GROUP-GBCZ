@@ -156,7 +156,36 @@ def dashboard():
 
 @app.post("/members/create")
 @admin_required
-def create_member():
+def create_member():@app.post("/members/<int:member_id>/delete")
+@admin_required
+def delete_member(member_id):
+    with db() as con:
+        member = execute(
+            con,
+            "SELECT id FROM members WHERE id=?",
+            (member_id,)
+        ).fetchone()
+
+        if not member:
+            flash("Člen nebyl nalezen.", "error")
+            return redirect(url_for("dashboard"))
+
+        # Nejdříve smažeme reporty člena
+        execute(
+            con,
+            "DELETE FROM reports WHERE member_id=?",
+            (member_id,)
+        )
+
+        # Potom smažeme samotného člena
+        execute(
+            con,
+            "DELETE FROM members WHERE id=?",
+            (member_id,)
+        )
+
+    flash("Člen byl odebrán.", "success")
+    return redirect(url_for("dashboard"))
     name = request.form.get("name", "").strip()
     if not name or len(name) > 60:
         flash("Zadejte jméno člena (1–60 znaků).", "error")
