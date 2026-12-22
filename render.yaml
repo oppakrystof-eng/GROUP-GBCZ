@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: group-gbcz
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app
+    healthCheckPath: /login
+    envVars:
+      - key: GBCZ_ADMIN_USER
+        value: admin
+      - key: GBCZ_ADMIN_PASSWORD
+        sync: false
+      - key: GBCZ_SECRET_KEY
+        generateValue: true
+      - key: DATABASE_URL
+        sync: false
