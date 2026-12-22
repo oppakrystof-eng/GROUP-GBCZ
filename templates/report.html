@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block content %}<section class="panel narrow"><p class="eyebrow">ČLENSKÝ REPORT</p><h1>Ahoj, {{ member.name }}</h1><p class="muted">Odešli dobrovolný stav. Nic se nesbírá automaticky.</p>
+<form method="post"><input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+<label>Aktuální stav<select name="status"><option>Pracuji</option><option>Přestávka</option><option>Nedostupný</option></select></label>
+<label>Název počítače (volitelné)<input name="pc_name" maxlength="80" placeholder="Např. PC-01"></label>
+<label>Operační systém (volitelné)<input name="os_name" maxlength="80" placeholder="Např. Windows 11 Home"></label>
+<label>Krátký report (volitelné)<textarea name="note" maxlength="500" rows="4" placeholder="Na čem právě pracuji…"></textarea></label>
+<button>Odeslat report</button></form></section>{% endblock %}
