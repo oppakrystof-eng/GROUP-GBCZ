@@ -5,8 +5,16 @@
 <section class="panel"><h2>Přidat člena</h2><p class="muted">Vygeneruje se osobní odkaz. Člen přes něj sám odešle report.</p>
 <form class="inline" method="post" action="{{ url_for('create_member') }}"><input type="hidden" name="_csrf" value="{{ csrf_token() }}"><input name="name" maxlength="60" placeholder="Jméno nebo přezdívka" required><button>Vytvořit odkaz</button></form></section>
 <section class="panel"><h2>Členové</h2>
-{% if rows %}<div class="tablewrap"><table><thead><tr><th>Člen</th><th>Stav</th><th>Počítač</th><th>Windows</th><th>Poslední report</th></tr></thead><tbody>
-{% for row in rows %}{% set m=row.member %}<tr><td><b>{{ m.name }}</b></td><td><span class="pill {{ 'online' if row.online else 'offline' }}">{{ 'ONLINE*' if row.online else 'OFFLINE / STARÝ REPORT' }}</span></td><td>{{ m.pc_name or '—' }}</td><td>{{ m.os_name or '—' }}</td><td>{{ m.report_at or 'Zatím bez reportu' }}</td></tr>{% endfor %}
+{% if rows %}<div class="tablewrap"><table><thead><tr><th>Člen</th><th>Stav</th><th>Počítač</th><th>Windows</th><th>Poslední report</th>
+<th>Akce</th></tr></thead><tbody>
+{% for row in rows %}{% set m=row.member %}<tr><td><b>{{ m.name }}</b></td><td><span class="pill {{ 'online' if row.online else 'offline' }}">{{ 'ONLINE*' if row.online else 'OFFLINE / STARÝ REPORT' }}</span></td><td>{{ m.pc_name or '—' }}</td><td>{{ m.os_name or '—' }}</td><td>
+    <form method="post"
+          action="{{ url_for('delete_member', member_id=m.id) }}"
+          onsubmit="return confirm('Opravdu chceš odebrat tohoto člena?');">
+        <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+        <button class="secondary" type="submit">Odebrat</button>
+    </form>
+</td></tr>{% endfor %}
 </tbody></table></div>{% else %}<p class="muted">Zatím nejsou přidaní žádní členové.</p>{% endif %}
 <p class="muted small">* ONLINE znamená, že člen odeslal report během posledních 5 minut; nejde o nepřetržité sledování.</p></section>
 <section class="panel"><h2>Poslední reporty</h2>{% if recent %}<ul class="reports">{% for r in recent %}<li><b>{{ r.member_name }}</b> — {{ r.status }} <span>{{ r.created_at }}</span>{% if r.note %}<p>{{ r.note }}</p>{% endif %}</li>{% endfor %}</ul>{% else %}<p class="muted">Zatím žádné reporty.</p>{% endif %}</section>
